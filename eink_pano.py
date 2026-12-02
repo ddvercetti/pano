@@ -96,8 +96,9 @@ ITEMS = [
     ("09:30", "Y", "Öğün 2",             None),
     ("09:50", "T", "Omega-3",            "1000 mg · Öğün 2 sonrası"),
     ("12:00", "Y", "Öğün 3",             None),
+    ("14:15", "T", "L-Karnitin",         "Antrenmandan önce"),
+    ("14:30", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
     ("17:30", "Y", "Öğün 4",             None),
-    ("17:50", "T", "L-Karnitin",         "Yürüyüşten önce"),
     ("20:45", "T", "Magnezyum + çinko",  "Yatmadan önce"),
 ]
 PRE, POST_T, POST_Y = 10, 20, 30     # "ŞİMDİ" penceresi (dk): takviye −10/+20, öğün −10/+30

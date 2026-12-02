@@ -152,7 +152,7 @@
 </div>
 
 <script>
-const BUILD = "20261104-1935";
+const BUILD = "20261202-1945";
 // ===== PLAN =====
 const SCHEDULE = [
   { s:"06:00", n:"Uyanış & Hazırlık", c:"", d:"Su iç · tartı (aç karnına) · CP ölç: normal nefes ver, ilk nefes dürtüsüne kadar say (hedef 40 sn) · ışıkları aç · kısa duş" },
@@ -164,8 +164,8 @@ const SCHEDULE = [
   { s:"12:00", n:"Öğün 3", c:"meal" },
   { s:"12:30", n:"İş — Atölye 1", c:"work" },
   { s:"14:15", n:"Günü Kapat · Yarını Planla", c:"work", d:"Kağıda 3 madde: bugün biten · yarın ilk 3 iş · Sarayçık'ta sıradaki adım — sonra atölyeyi kapat" },
-  { s:"14:30", n:"Eve Dönüş", c:"" },
-  { s:"15:00", n:"Serbest / Dinlenme", c:"", d:"Ev · dinlenme, ekran az" },
+  { s:"14:30", n:"Antrenman", c:"train", split:true },
+  { s:"15:00", n:"Saray / Serbest", c:"", d:"Antrenmandan sonra Saray'a geçiş · su iç" },
   { s:"17:30", n:"Öğün 4", c:"meal" },
   { s:"18:00", n:"Tempolu Yürüyüş · 20 dk", c:"train", d:"20 dk tempolu yürüyüş · nabız 110-130 · son öğünden sonra sindirime de iyi · günlük hedef 10.000 adım" },
   { s:"18:20", n:"Soğuk Duş / Buteyko Nefes", c:"", d:"2-3 dk soğuk su · ardından Buteyko 4-9-10 ×10 tur, oturarak, burundan (4 sn al · 9 sn ver · boş akciğerle 10 sn tut) — hafif hava açlığı hedef, baş dönmesi olursa dur" },
@@ -175,14 +175,14 @@ const SCHEDULE = [
   { s:"21:00", n:"UYKU", c:"sleep", d:"Karartma perdesi · 9 sa" },
 ];
 const WATER_TIMES = ["06:00","07:00","08:30","09:30","11:00","12:30","15:00","17:00"];  // 8 × 0,5 L
-const PROGRAM = {
-  1: { n:"İtiş · Göğüs/Omuz/Arka kol", d:"Isınma: arm + shoulder circles 3 tur · Incline bench 4×6-8 · Incline DB press 3×8-10 · DB fly 3×10-12 · Bench dips 3×10 · Lateral raise 4×12-15 · DB triceps ext 3×10 · Overhead DB ext 3×10 · Soğuma: göğüs esneme" },
-  2: { n:"Çekiş · Sırt/Ön kol", d:"Isınma: pelvik tilt + cat cow · Pull up 3×8 · Barbell row 4×6-8 · DB row 3×10-12 (tek) · DB pullover 3×10-12 · Shrug 4×10-12 · EZ curl 4×8-10 · Hammer curl 4×10-12 · Soğuma: hamstring + omuz esneme" },
-  3: { n:"HIIT · Tüm vücut süperset", d:"Isınma: jumping jack + high knees · SS DB squat press + goblet squat 3×10-15 · SS RDL + barbell row 3×10 · SS push up + renegade row 3×10-15 · SS alt. curl + DB shoulder press 3×10-15 · SS leg raise + crunch 3×10-15 · Soğuma: quad + hamstring" },
-  4: { n:"Üst Bölge", d:"Isınma: arm + shoulder circles · Incline bench 4×8 · Barbell row 3×10 · DB shoulder press 3×10-12 · SS lateral + front raise 3×12 · EZ lying triceps 3×10 · EZ curl 3×10 · Push up 2×max · Soğuma: göğüs esneme + cat cow" },
-  5: { n:"Bacak", d:"Isınma: lunge stretch + knee to chest · Barbell squat 4×6-8 · RDL 4×8-10 · Lunge 3×12 (tek, DB) · Bulgarian split squat 3×10 · Calf raise 4×12-15 · Wall sit 2×45 sn (tükeniş) · Soğuma: quad + hamstring" },
-  6: { n:"Kardiyo · 45 dk Tempolu Yürüyüş", d:"45 dk brisk walking, nabız 110-130 · koşu bandı / bisiklet / dışarıda yürüyüş" },
-  0: { n:"Kardiyo Günü · 45 dk Yürüyüş", d:"45 dk brisk walking, nabız 110-130 · rahat tempo" },
+const PROGRAM = {   // Kısa kas programı · atölye salonu (halter + dambıl) · 30 dk · süperset, set arası 60-90 sn · sete 1-2 tekrar kala bırak · her hafta ağırlık ya da tekrar artır
+  1: { n:"A · Squat + Bench", d:"Isınma 3 dk: boş bar squat + bench 1×10 · SS1: Squat 3×6-8 + Bench press 3×6-8 · SS2: Tek kol DB row 3×10 + DB RDL 3×10 · SS3: DB curl 2×12 + DB overhead triceps 2×12" },
+  2: { n:"Dinlenme", rest:true, d:"Toparlanma günü · protein ve uyku hedefini tut" },
+  3: { n:"B · Deadlift + Press", d:"Isınma 3 dk: hafif deadlift + OHP 1×8 · SS1: Deadlift 3×5 + Overhead press 3×6-8 · SS2: DB incline press 3×10 + Barbell row 3×8 · SS3: Bulgarian split squat 2×10 (tek) + DB lateral raise 2×15" },
+  4: { n:"Dinlenme", rest:true, d:"Toparlanma günü · istersen 10 dk esneme" },
+  5: { n:"C · Squat + Sırt", d:"Isınma 3 dk: boş bar squat + row 1×10 · SS1: Squat 3×8-10 + DB bench press 3×8-12 · SS2: Barbell RDL 3×8 + Tek kol DB row 3×10 · SS3: DB walking lunge 2×12 (tek) + Hammer curl 2×12" },
+  6: { n:"Dinlenme", rest:true, d:"Toparlanma günü · istersen 30 dk hafif yürüyüş" },
+  0: { n:"Dinlenme", rest:true, d:"Tam dinlenme · haftanın ağırlıklarını gözden geçir" },
 };
 // [saat, tür (T=takviye, Y=yemek), başlık, içerik(null=öğün içeriği)]
 const ITEMS = [
@@ -193,8 +193,9 @@ const ITEMS = [
   ["09:30","Y","Öğün 2",null],
   ["09:50","T","Omega-3","Omega-3 1000 mg · Öğün 2 sonrası"],
   ["12:00","Y","Öğün 3",null],
+  ["14:15","T","L-Karnitin","1 servis · antrenmandan önce"],
+  ["14:30","T","EAA + elektrolit","EAA 10 g + izotonik elektrolit 1 ölçek · antrenman boyunca"],
   ["17:30","Y","Öğün 4",null],
-  ["17:50","T","L-Karnitin","1 servis · yürüyüşten önce"],
   ["20:45","T","Magnezyum + çinko","Magnezyum 250 mg · Çinko bisglisinat 40 mg · yatmadan önce"],
 ];
 const PRE = 10, POST = { T:20, Y:30 };
@@ -210,7 +211,7 @@ const starts = SCHEDULE.map(b => norm(toMin(b.s)));
 
 function blkName(i, wd){
   let n = SCHEDULE[i].n;
-  if (SCHEDULE[i].split) n = "Antrenman · " + PROGRAM[wd].n;
+  if (SCHEDULE[i].split) n = PROGRAM[wd].rest ? "Dinlenme Günü" : "Antrenman · " + PROGRAM[wd].n;
   if (SCHEDULE[i].walk) n = (wd === 0 || wd === 6) ? "Hafif Yürüyüş" : "Tempolu Yürüyüş · 20 dk";
   if (SCHEDULE[i].cool) n = (wd === 0 || wd === 6) ? "Kardiyo · devam" : "Soğuma & Esneme";
   return n;
