@@ -90,14 +90,14 @@ WATER_TIMES = ["06:00", "07:00", "08:30", "09:30", "11:00", "12:30", "15:00", "1
 # (saat, tür, başlık, içerik)  — içerik None ise gün tipine göre hesaplanır
 ITEMS = [
     ("06:00", "T", "Psyllium",           "Aç karnına, bol suyla"),
-    ("06:10", "T", "Berberine + krom",   "Berberine 500 mg · Öğün 1'den 30 dk önce"),
-    ("06:40", "Y", "Öğün 1",             None),
-    ("07:00", "T", "Öğün 1 sonrası",     "D3K2 · Kreatin 5 g · Prebiyotik"),
+    ("06:15", "T", "L-Karnitin",         "Antrenmandan önce"),
+    ("06:30", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
+    ("06:40", "T", "Berberine + krom",   "Berberine 500 mg · Öğün 1'den 30 dk önce"),
+    ("07:10", "Y", "Öğün 1",             None),
+    ("07:30", "T", "Öğün 1 sonrası",     "D3K2 · Kreatin 5 g · Prebiyotik"),
     ("09:30", "Y", "Öğün 2",             None),
     ("09:50", "T", "Omega-3",            "1000 mg · Öğün 2 sonrası"),
     ("12:00", "Y", "Öğün 3",             None),
-    ("14:15", "T", "L-Karnitin",         "Antrenmandan önce"),
-    ("14:30", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
     ("17:30", "Y", "Öğün 4",             None),
     ("20:45", "T", "Magnezyum + çinko",  "Yatmadan önce"),
 ]

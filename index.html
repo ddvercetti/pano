@@ -152,20 +152,21 @@
 </div>
 
 <script>
-const BUILD = "20261202-1945";
+const BUILD = "20261202-2210";
 // ===== PLAN =====
 const SCHEDULE = [
-  { s:"06:00", n:"Uyanış & Hazırlık", c:"", d:"Su iç · tartı (aç karnına) · CP ölç: normal nefes ver, ilk nefes dürtüsüne kadar say (hedef 40 sn) · ışıkları aç · kısa duş" },
-  { s:"06:40", n:"Öğün 1", c:"meal" },
-  { s:"07:00", n:"Atölye 1'e Gidiş", c:"" },
-  { s:"07:30", n:"İş — Atölye 1", c:"work" },
+  { s:"06:00", n:"Uyanış & Hazırlık", c:"", d:"Su iç · tartı (aç karnına) · CP ölç: normal nefes ver, ilk nefes dürtüsüne kadar say (hedef 40 sn) · ışıkları aç" },
+  { s:"06:15", n:"Atölye Salonuna Geçiş", c:"" },
+  { s:"06:30", n:"Antrenman", c:"train", split:true },
+  { s:"07:00", n:"Duş & Öğün 1", c:"meal" },
+  { s:"07:30", n:"Saray'a Gidiş · İş", c:"work" },
   { s:"09:30", n:"Öğün 2 · Mola", c:"meal" },
-  { s:"09:50", n:"İş — Atölye 1", c:"work" },
+  { s:"09:50", n:"İş", c:"work" },
   { s:"12:00", n:"Öğün 3", c:"meal" },
-  { s:"12:30", n:"İş — Atölye 1", c:"work" },
+  { s:"12:30", n:"İş", c:"work" },
   { s:"14:15", n:"Günü Kapat · Yarını Planla", c:"work", d:"Kağıda 3 madde: bugün biten · yarın ilk 3 iş · Sarayçık'ta sıradaki adım — sonra atölyeyi kapat" },
-  { s:"14:30", n:"Antrenman", c:"train", split:true },
-  { s:"15:00", n:"Saray / Serbest", c:"", d:"Antrenmandan sonra Saray'a geçiş · su iç" },
+  { s:"14:30", n:"Eve Dönüş", c:"" },
+  { s:"15:00", n:"Serbest / Dinlenme", c:"", d:"Ev · dinlenme, ekran az" },
   { s:"17:30", n:"Öğün 4", c:"meal" },
   { s:"18:00", n:"Tempolu Yürüyüş · 20 dk", c:"train", d:"20 dk tempolu yürüyüş · nabız 110-130 · son öğünden sonra sindirime de iyi · günlük hedef 10.000 adım" },
   { s:"18:20", n:"Soğuk Duş / Buteyko Nefes", c:"", d:"2-3 dk soğuk su · ardından Buteyko 4-9-10 ×10 tur, oturarak, burundan (4 sn al · 9 sn ver · boş akciğerle 10 sn tut) — hafif hava açlığı hedef, baş dönmesi olursa dur" },
@@ -175,26 +176,26 @@ const SCHEDULE = [
   { s:"21:00", n:"UYKU", c:"sleep", d:"Karartma perdesi · 9 sa" },
 ];
 const WATER_TIMES = ["06:00","07:00","08:30","09:30","11:00","12:30","15:00","17:00"];  // 8 × 0,5 L
-const PROGRAM = {   // Kısa kas programı · atölye salonu (halter + dambıl) · 30 dk · süperset, set arası 60-90 sn · sete 1-2 tekrar kala bırak · her hafta ağırlık ya da tekrar artır
-  1: { n:"A · Squat + Bench", d:"Isınma 3 dk: boş bar squat + bench 1×10 · SS1: Squat 3×6-8 + Bench press 3×6-8 · SS2: Tek kol DB row 3×10 + DB RDL 3×10 · SS3: DB curl 2×12 + DB overhead triceps 2×12" },
+const PROGRAM = {   // Kısa kas programı · atölye salonu (halter + dambıl) · 30 dk · düz setler, set arası 90 sn · sete 1-2 tekrar kala bırak · her hafta ağırlık ya da tekrar artır
+  1: { n:"A · Squat + Bench", d:"Isınma 3 dk: boş bar squat + bench 1×10 · Squat 3×6-8 · Bench press 3×6-8 · Tek kol DB row 3×10 · Set arası 90 sn · vakit kalırsa DB curl 2×12" },
   2: { n:"Dinlenme", rest:true, d:"Toparlanma günü · protein ve uyku hedefini tut" },
-  3: { n:"B · Deadlift + Press", d:"Isınma 3 dk: hafif deadlift + OHP 1×8 · SS1: Deadlift 3×5 + Overhead press 3×6-8 · SS2: DB incline press 3×10 + Barbell row 3×8 · SS3: Bulgarian split squat 2×10 (tek) + DB lateral raise 2×15" },
+  3: { n:"B · Deadlift + Press", d:"Isınma 3 dk: hafif deadlift + OHP 1×8 · Deadlift 3×5 · Overhead press 3×6-8 · Barbell row 3×8 · Set arası 90 sn · vakit kalırsa DB triceps 2×12" },
   4: { n:"Dinlenme", rest:true, d:"Toparlanma günü · istersen 10 dk esneme" },
-  5: { n:"C · Squat + Sırt", d:"Isınma 3 dk: boş bar squat + row 1×10 · SS1: Squat 3×8-10 + DB bench press 3×8-12 · SS2: Barbell RDL 3×8 + Tek kol DB row 3×10 · SS3: DB walking lunge 2×12 (tek) + Hammer curl 2×12" },
+  5: { n:"C · Bacak + Göğüs", d:"Isınma 3 dk: boş bar squat + DB press 1×10 · Bulgarian split squat 3×10 (tek) · DB incline press 3×10 · DB RDL 3×10 · Set arası 90 sn · vakit kalırsa lateral raise 2×15" },
   6: { n:"Dinlenme", rest:true, d:"Toparlanma günü · istersen 30 dk hafif yürüyüş" },
   0: { n:"Dinlenme", rest:true, d:"Tam dinlenme · haftanın ağırlıklarını gözden geçir" },
 };
 // [saat, tür (T=takviye, Y=yemek), başlık, içerik(null=öğün içeriği)]
 const ITEMS = [
   ["06:00","T","Psyllium","1 servis + büyük bardak su · aç karnına, diğer takviyelerden ayrı"],
-  ["06:10","T","Berberine + krom","Berberine 500 mg + krom pikolinat · Öğün 1'den 30 dk önce"],
-  ["06:40","Y","Öğün 1",null],
-  ["07:00","T","Öğün 1 sonrası","D3K2 4000 IU · Kreatin 5 g · Prebiyotik"],
+  ["06:15","T","L-Karnitin","1 servis · antrenmandan önce"],
+  ["06:30","T","EAA + elektrolit","EAA 10 g + izotonik elektrolit 1 ölçek · antrenman boyunca"],
+  ["06:40","T","Berberine + krom","Berberine 500 mg + krom pikolinat · Öğün 1'den 30 dk önce"],
+  ["07:10","Y","Öğün 1",null],
+  ["07:30","T","Öğün 1 sonrası","D3K2 4000 IU · Kreatin 5 g · Prebiyotik"],
   ["09:30","Y","Öğün 2",null],
   ["09:50","T","Omega-3","Omega-3 1000 mg · Öğün 2 sonrası"],
   ["12:00","Y","Öğün 3",null],
-  ["14:15","T","L-Karnitin","1 servis · antrenmandan önce"],
-  ["14:30","T","EAA + elektrolit","EAA 10 g + izotonik elektrolit 1 ölçek · antrenman boyunca"],
   ["17:30","Y","Öğün 4",null],
   ["20:45","T","Magnezyum + çinko","Magnezyum 250 mg · Çinko bisglisinat 40 mg · yatmadan önce"],
 ];
