@@ -25,8 +25,6 @@
   #moonBig { font-size:5.5vh; line-height:1; }
   #moonTxt { font-size:2.1vh; color:#8b949e; }
   #sun { font-size:2.2vh; color:#8b949e; margin-top:0.5vh; }
-  #mealInfo { font-size:2.4vh; color:#d4a017; margin-top:1.4vh; line-height:1.4; }
-  #mealInfo b { color:#e8c766; }
   #nowLabel { margin-top:2.4vh; display:inline-block; }
   #nowLabel span { background:#e6edf3; color:#0d1117; font-size:2vh; font-weight:800;
     padding:0.5vh 1vw; border-radius:0.8vh; letter-spacing:0.12em; }
@@ -62,42 +60,31 @@
   .blk.now .t, .blk.now .n { color:#0d1117; }
   .blk.now .d { color:#57606a; }
 
-  /* ---- SAĞ: BESLENME · TAKVİYE · SU (dokun → işaretle) ---- */
-  #nutri { width:31%; height:100%; padding:1.6vh 1.2vw; display:flex; flex-direction:column; }
-  #nTitle { font-size:2vh; font-weight:800; letter-spacing:0.14em; color:#484f58; padding:0 0 1vh 0.4vw;
+  /* ---- SAĞ: TODOIST · BUGÜN (dokun → tamamla) ---- */
+  #todo { width:31%; height:100%; padding:1.6vh 1.2vw; display:flex; flex-direction:column; }
+  #tTitle { font-size:2vh; font-weight:800; letter-spacing:0.14em; color:#484f58; padding:0 0 1vh 0.4vw;
     display:flex; justify-content:space-between; }
-  #nTitle b { color:#2ea043; letter-spacing:0; }
-  #nlist { flex:1; display:flex; flex-direction:column; gap:0.45vh; min-height:0; }
-  .it { flex:1 1 0; min-height:0; display:grid; grid-template-columns:4.6vw 1fr 3.8vh;
-    align-items:center; gap:0 0.6vw; padding:0 0.8vw; border-radius:0.9vh; width:100%; text-align:left;
-    background:#161b22; border:0; border-left:0.4vw solid #30363d; color:inherit; font:inherit; cursor:none; }
-  .it.Y { border-left-color:#d4a017; }
-  .it.T { border-left-color:#a371f7; }
-  .it .t { font-size:2.1vh; font-weight:800; color:#8b949e; font-variant-numeric:tabular-nums; }
-  .it .tx { min-width:0; }
-  .it .n { font-size:2.1vh; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .it .d { font-size:1.6vh; color:#6e7681; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .it .ck { width:3.2vh; height:3.2vh; border-radius:0.7vh; border:0.25vh solid #484f58;
-    display:grid; place-items:center; font-size:2.1vh; font-weight:800; color:#0d1117; }
-  .it.done { opacity:0.45; }
-  .it.done .ck { background:#2ea043; border-color:#2ea043; }
-  .it.done .n { text-decoration:line-through; }
-  .it.miss .ck { border-color:#f85149; }
-  .it.miss .t { color:#f85149; }
-  .it.now { background:#e6edf3; opacity:1; }
-  .it.now .t, .it.now .n { color:#0d1117; }
-  .it.now .d { color:#57606a; }
-  #waterBox { margin-top:1.2vh; }
-  #waterHdr { font-size:2vh; color:#8b949e; margin-bottom:0.6vh; }
-  #waterHdr b { color:#58a6ff; }
-  #water { display:flex; gap:0.4vw; }
-  #water .cup { flex:1; display:flex; flex-direction:column; align-items:center; gap:0.2vh;
-    background:none; border:0; color:#8b949e; font:inherit; font-size:1.45vh; padding:0; cursor:none; }
-  #water svg { height:4vh; width:auto; }
-  #water path { fill:none; stroke:#58a6ff; stroke-width:1.2; }
-  #water .cup.on path { fill:#58a6ff; }
-  #water .cup.due path { stroke:#ffa657; }
-  #water .cup.due { color:#ffa657; }
+  #tTitle b { color:#e44332; letter-spacing:0; }
+  #tlist { flex:1; display:flex; flex-direction:column; gap:0.45vh; min-height:0; overflow:hidden; }
+  .td { display:grid; grid-template-columns:3.8vh 1fr auto; align-items:center; gap:0 0.7vw;
+    padding:1vh 0.8vw; border-radius:0.9vh; width:100%; text-align:left; background:#161b22;
+    border:0; border-left:0.4vw solid #30363d; color:inherit; font:inherit; cursor:none; }
+  .td.p1 { border-left-color:#d1453b; } .td.p2 { border-left-color:#eb8909; } .td.p3 { border-left-color:#246fe0; }
+  .td .ck { width:3.2vh; height:3.2vh; border-radius:50%; border:0.25vh solid #484f58; display:grid;
+    place-items:center; font-size:2vh; font-weight:800; color:#0d1117; }
+  .td.p1 .ck { border-color:#d1453b; } .td.p2 .ck { border-color:#eb8909; } .td.p3 .ck { border-color:#246fe0; }
+  .td .n { font-size:2.2vh; font-weight:600; overflow:hidden; text-overflow:ellipsis; display:-webkit-box;
+    -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .td .t { font-size:1.9vh; color:#8b949e; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .td.od .t { color:#f85149; }
+  .td.done { opacity:0.4; } .td.done .ck { background:#2ea043; border-color:#2ea043; }
+  .td.done .n { text-decoration:line-through; }
+  #tMsg { font-size:2vh; color:#8b949e; line-height:1.5; }
+  #tSetup { display:none; flex-direction:column; gap:1vh; }
+  #tSetup input { font:inherit; font-size:2vh; padding:1vh; border-radius:0.8vh; border:1px solid #30363d;
+    background:#0d1117; color:#e6edf3; }
+  #tSetup button { font:inherit; font-size:2vh; font-weight:700; padding:1vh; border:0; border-radius:0.8vh;
+    background:#e44332; color:#fff; }
 
   /* ---- GECE MODU ---- */
   body.night #app { display:none; }
@@ -125,7 +112,6 @@
       <div id="moonBig">—</div>
       <div id="moonTxt">—</div>
     </div>
-    <div id="mealInfo">—</div>
     <div id="nexts">
       <div class="nx" id="nx1">—</div>
       <div class="nx" id="nx2">—</div>
@@ -136,13 +122,14 @@
     <div id="rTitle">GÜNLÜK PLAN</div>
     <div id="list"></div>
   </div>
-  <div id="nutri">
-    <div id="nTitle"><span>ÖĞÜN · TAKVİYE · SU</span><b id="nCount"></b></div>
-    <div id="nlist"></div>
-    <div id="waterBox">
-      <div id="waterHdr">Su</div>
-      <div id="water"></div>
+  <div id="todo">
+    <div id="tTitle"><span>TODOIST · BUGÜN</span><b id="tCount"></b></div>
+    <div id="tSetup">
+      <div id="tMsg">Todoist API token'ını bir kez gir (Todoist → Ayarlar → Entegrasyonlar → Geliştirici). Sadece bu tablette saklanır.</div>
+      <input id="tTok" type="password" autocomplete="off" placeholder="API token">
+      <button id="tSave" type="button">Kaydet</button>
     </div>
+    <div id="tlist"></div>
   </div>
 </div>
 <div id="nightView">
@@ -152,7 +139,7 @@
 </div>
 
 <script>
-const BUILD = "20261208-0820";
+const BUILD = "20261208-0835";
 // ===== PLAN =====
 const SCHEDULE = [
   { s:"06:00", n:"Uyanış & Hazırlık", c:"", d:"Su iç · tartı (aç karnına) · CP ölç: normal nefes ver, ilk nefes dürtüsüne kadar say (hedef 40 sn) · ışıkları aç" },
@@ -226,7 +213,7 @@ function blkDesc(i, wd){
   else d = SCHEDULE[i].d || "";
   const a = starts[i], b = i+1 < starts.length ? starts[i+1] : 1440;
   const sp = ITEMS.filter(x => x[1]==="T" && norm(toMin(x[0]))>=a && norm(toMin(x[0]))<b).map(x => x[0]+" "+x[2]);
-  return sp.length ? d + "  💊 " + sp.join(" · ") : d;
+  return d;
 }
 
 function getState(now){
@@ -291,7 +278,6 @@ function render(){
   document.getElementById("nx2").innerHTML =
     `→ <b>${SCHEDULE[st.nxt2].s}</b> · ${blkName(st.nxt2, wd)}`;
   document.getElementById("prog").textContent = `Bugün: ${st.idx}/${SCHEDULE.length} tamamlandı`;
-  renderNutri(now);
 
   SCHEDULE.forEach((b,i)=>{
     const el = document.getElementById("b"+i);
@@ -313,68 +299,70 @@ function mealContent(name, wd){
   return null;
 }
 
-// ===== Öğün · takviye · su takibi (dokun → işaretle; bu cihazda saklanır, her sabah sıfırlanır) =====
+// ===== Todoist · bugün (token sadece bu cihazda, localStorage) =====
 const $ = id => document.getElementById(id);
+const TD = "https://api.todoist.com/api/v1";
+let tdTok = ""; try { tdTok = localStorage.getItem("todoistToken") || ""; } catch(e){}
+let tdTasks = [], tdDone = new Set(), tdBusy = false, tdErr = "";
+const escT = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad2 = n => String(n).padStart(2,"0");
-function dayKey(now){
-  const d = new Date(now.getTime() - (DAY_START-15)*60000);
-  return `pano:${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+function todayStr(d=new Date()){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+async function tdLoad(){
+  if (!tdTok || tdBusy) return;
+  tdBusy = true;
+  try {
+    let out = [], cursor = null;
+    do {
+      const u = `${TD}/tasks/filter?query=${encodeURIComponent("today | overdue")}&limit=100` + (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
+      const r = await fetch(u, {headers:{Authorization:"Bearer "+tdTok}, cache:"no-store"});
+      if (r.status === 401 || r.status === 403) { tdErr = "Token geçersiz — yeniden gir."; tdTok = ""; try{localStorage.removeItem("todoistToken");}catch(e){} break; }
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      out = out.concat(j.results || []);
+      cursor = j.next_cursor;
+    } while (cursor);
+    if (tdTok) { tdTasks = out; tdErr = ""; }
+  } catch(e) { tdErr = "Todoist'e ulaşılamadı, tekrar denenecek."; }
+  tdBusy = false;
+  renderTodo();
 }
-let mKey = null, marks = {}, nBuilt = false;
-function loadMarks(now){
-  const k = dayKey(now); if (k === mKey) return;
-  mKey = k; nBuilt = false;
-  try { marks = JSON.parse(localStorage.getItem(k) || "{}"); } catch(e){ marks = {}; }
+function dueOf(t){
+  const d = t.due || {}; const dt = d.datetime || d.date || "";
+  return { day: dt.slice(0,10), time: dt.length > 10 ? dt.slice(11,16) : "" };
 }
-function saveMarks(){ try { localStorage.setItem(mKey, JSON.stringify(marks)); } catch(e){} }
-function toggle(id){ marks[id] = !marks[id]; saveMarks(); renderNutri(new Date()); }
-function nutriItems(wd){
-  return ITEMS.map(([t,k,n,d],i)=>({ id:"i"+i, t, k, n, m:norm(toMin(t)), d: d ?? (mealContent(n, wd) || "") }));
+function renderTodo(){
+  const setup = $("tSetup"), list = $("tlist");
+  if (!tdTok) { setup.style.display = "flex"; list.innerHTML = tdErr ? `<div id="tMsg">${escT(tdErr)}</div>` : ""; $("tCount").textContent = ""; return; }
+  setup.style.display = "none";
+  const today = todayStr();
+  const rows = tdTasks.map(t => ({ t, d: dueOf(t) }))
+    .sort((a,b) => (b.d.day < today) - (a.d.day < today) || (a.d.time||"99") .localeCompare(b.d.time||"99") || (b.t.priority - a.t.priority));
+  const open = rows.filter(r => !tdDone.has(r.t.id)).length;
+  $("tCount").textContent = rows.length ? `${open} açık` : "";
+  if (!rows.length) { list.innerHTML = `<div id="tMsg">${escT(tdErr || "Bugün için görev yok.")}</div>`; return; }
+  list.innerHTML = rows.map(({t,d}) => {
+    const p = {4:"p1",3:"p2",2:"p3"}[t.priority] || "";
+    const od = d.day && d.day < today;
+    const when = od ? "gecikti" : (d.time || "");
+    return `<button class="td ${p} ${od?"od":""} ${tdDone.has(t.id)?"done":""}" data-id="${escT(t.id)}" type="button">
+      <span class="ck">${tdDone.has(t.id)?"✓":""}</span><span class="n">${escT(t.content)}</span><span class="t">${escT(when)}</span></button>`;
+  }).join("") + (tdErr ? `<div id="tMsg">${escT(tdErr)}</div>` : "");
 }
-function renderNutri(now){
-  loadMarks(now);
-  const cur = norm(now.getHours()*60 + now.getMinutes());
-  const items = nutriItems(now.getDay());
-  if (!nBuilt){
-    $("nlist").innerHTML = items.map(it =>
-      `<button class="it ${it.k}" id="${it.id}" type="button"><span class="t">${it.t}</span>
-        <span class="tx"><div class="n">${it.n}</div><div class="d"></div></span><span class="ck"></span></button>`).join("");
-    items.forEach(it => $(it.id).addEventListener("click", () => toggle(it.id)));
-    $("water").innerHTML = WATER_TIMES.map((t,i) =>
-      `<button class="cup" id="w${i}" type="button"><svg viewBox="0 0 10 12"><path d="M1 0.5h8l-1.2 11H2.2z"/></svg>${t}</button>`).join("");
-    WATER_TIMES.forEach((t,i) => $("w"+i).addEventListener("click", () => toggle("w"+i)));
-    nBuilt = true;
+document.addEventListener("click", async e => {
+  if (e.target.id === "tSave") {
+    const v = $("tTok").value.trim(); if (!v) return;
+    tdTok = v; try { localStorage.setItem("todoistToken", v); } catch(err){}
+    $("tTok").value = ""; renderTodo(); tdLoad(); return;
   }
-  const live = items.filter(it => it.m - PRE <= cur && cur <= it.m + POST[it.k]);
-  items.forEach(it => {
-    const el = $(it.id), done = !!marks[it.id];
-    el.querySelector(".d").textContent = it.d;
-    el.classList.toggle("done", done);
-    el.classList.toggle("now", !done && live.includes(it));
-    el.classList.toggle("miss", !done && cur > it.m + POST[it.k]);
-    el.querySelector(".ck").textContent = done ? "✓" : "";
-  });
-  let cups = 0, behind = 0, nextT = null;
-  WATER_TIMES.forEach((t,i) => {
-    const on = !!marks["w"+i], tn = norm(toMin(t));
-    if (on) cups++; else { if (cur >= tn) behind++; if (!nextT) nextT = t; }
-    const el = $("w"+i);
-    el.classList.toggle("on", on);
-    el.classList.toggle("due", !on && cur >= tn - 10);
-  });
-  $("waterHdr").innerHTML = `Su <b>${(cups*0.5).toFixed(1).replace(".",",")} / 4 L</b>` +
-    (behind ? ` · ${behind} bardak geride` : (nextT ? ` · sıradaki ${nextT}` : " · tamam"));
-  $("nCount").textContent = `${items.filter(it => marks[it.id]).length}/${items.length}`;
-  // soldaki bilgi satırı: şimdi alınacak takviye / öğün, yoksa sıradaki
-  const el = $("mealInfo");
-  const nowIt = live.filter(it => !marks[it.id]).slice(-1)[0];
-  const nxt = items.find(it => it.m > cur && !marks[it.id]);
-  const show = nowIt || nxt;
-  if (show){
-    const ic = show.k === "Y" ? "🍽" : "💊";
-    el.innerHTML = `${ic} <b>${nowIt ? "Şimdi" : show.t}</b> ${show.n}: ${show.d}`;
-  } else el.textContent = "";
-}
+  const b = e.target.closest(".td"); if (!b || !tdTok) return;
+  const id = b.dataset.id; if (tdDone.has(id)) return;
+  tdDone.add(id); renderTodo();
+  try {
+    const r = await fetch(`${TD}/tasks/${encodeURIComponent(id)}/close`, {method:"POST", headers:{Authorization:"Bearer "+tdTok}});
+    if (!r.ok) throw new Error(r.status);
+    setTimeout(tdLoad, 1500);
+  } catch(err) { tdDone.delete(id); tdErr = "Tamamlanamadı, tekrar dene."; renderTodo(); }
+});
 
 // ===== Ay evresi (offline hesap) =====
 const SYNODIC = 29.53058867;
@@ -430,6 +418,8 @@ updateWx();
 updateMoon();
 setInterval(render, 1000);
 setInterval(updateWx, 30*60*1000);
+renderTodo(); tdLoad();
+setInterval(() => { tdDone.clear(); tdLoad(); }, 2*60*1000);
 setInterval(updateMoon, 60*60*1000);
 
 // ===== Otomatik güncelleme: sunucudaki sürüm değiştiyse sayfayı yenile =====
