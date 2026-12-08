@@ -82,19 +82,19 @@ else:
     from waveshare_epd import epd2in13_V2 as epd_mod
 
 # ===== BESLENME PLANI (diyetisyen) =====
-DAY_START = 5 * 60 + 45        # gün 05:45'te başlar (uyanış 06:00)
-WAKE, SLEEP = "06:00", "21:00"
+DAY_START = 5 * 60 + 15        # gün 05:15'te başlar (uyanış 05:30)
+WAKE, SLEEP = "05:30", "21:00"
 OFF_DAYS = (5, 6)              # Cmt, Paz → karbonhidrat yarı
-WATER_TIMES = ["06:00", "07:00", "08:30", "09:30", "11:00", "12:30", "15:00", "17:00"]  # 8 × 0,5 L = 4 L
+WATER_TIMES = ["05:30", "07:00", "08:30", "09:30", "11:00", "12:30", "15:00", "17:00"]  # 8 × 0,5 L = 4 L
 
 # (saat, tür, başlık, içerik)  — içerik None ise gün tipine göre hesaplanır
 ITEMS = [
-    ("06:00", "T", "Psyllium",           "Aç karnına, bol suyla"),
-    ("06:15", "T", "L-Karnitin",         "Antrenmandan önce"),
-    ("06:30", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
-    ("06:40", "T", "Berberine + krom",   "Berberine 500 mg · Öğün 1'den 30 dk önce"),
-    ("07:10", "Y", "Öğün 1",             None),
-    ("07:30", "T", "Öğün 1 sonrası",     "D3K2 · Kreatin 5 g · Prebiyotik"),
+    ("05:30", "T", "Psyllium",           "Aç karnına, bol suyla"),
+    ("05:45", "T", "L-Karnitin",         "Antrenmandan önce"),
+    ("06:00", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
+    ("06:30", "T", "Berberine + krom",   "Berberine 500 mg · Öğün 1'den 30 dk önce"),
+    ("07:00", "Y", "Öğün 1",             None),
+    ("07:20", "T", "Öğün 1 sonrası",     "D3K2 · Kreatin 5 g · Prebiyotik"),
     ("09:30", "Y", "Öğün 2",             None),
     ("09:50", "T", "Omega-3",            "1000 mg · Öğün 2 sonrası"),
     ("12:00", "Y", "Öğün 3",             None),
