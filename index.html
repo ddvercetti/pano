@@ -139,7 +139,7 @@
 </div>
 
 <script>
-const BUILD = "20261208-0835";
+const BUILD = "20261208-0845";
 // ===== PLAN =====
 const SCHEDULE = [
   { s:"06:00", n:"Uyanış & Hazırlık", c:"", d:"Su iç · tartı (aç karnına) · CP ölç: normal nefes ver, ilk nefes dürtüsüne kadar say (hedef 40 sn) · ışıkları aç" },
@@ -303,6 +303,12 @@ function mealContent(name, wd){
 const $ = id => document.getElementById(id);
 const TD = "https://api.todoist.com/api/v1";
 let tdTok = ""; try { tdTok = localStorage.getItem("todoistToken") || ""; } catch(e){}
+// Kurulum kolaylığı: .../pano/#token=XXXX ile açılırsa token kaydedilir ve adres çubuğundan silinir
+try {
+  const mt = location.hash.match(/token=([0-9a-f]{40})/i);
+  if (mt) { tdTok = mt[1]; try { localStorage.setItem("todoistToken", tdTok); } catch(e){}
+            history.replaceState(null, "", location.pathname + location.search); }
+} catch(e){}
 let tdTasks = [], tdDone = new Set(), tdBusy = false, tdErr = "";
 const escT = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad2 = n => String(n).padStart(2,"0");
@@ -426,7 +432,7 @@ setInterval(updateMoon, 60*60*1000);
 function checkUpdate(){
   fetch(location.pathname.endsWith("/") ? "index.html" : location.pathname.split("/").pop(), {cache:"no-store"})
     .then(r => r.text())
-    .then(t => { if (t.includes("const BUILD") && !t.includes(`const BUILD = "${BUILD}"`)) location.reload(); })
+    .then(t => { if (t.includes("const BUILD") && !t.includes(`const BUILD = "20261208-0845"`)) location.reload(); })
     .catch(()=>{});
 }
 setInterval(checkUpdate, 30*60*1000);
