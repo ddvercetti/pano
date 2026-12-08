@@ -432,7 +432,7 @@ setInterval(updateMoon, 60*60*1000);
 function checkUpdate(){
   fetch(location.pathname.endsWith("/") ? "index.html" : location.pathname.split("/").pop(), {cache:"no-store"})
     .then(r => r.text())
-    .then(t => { if (t.includes("const BUILD") && !t.includes(`const BUILD = "20261208-0845"`)) location.reload(); })
+    .then(t => { if (t.includes("const BUILD") && !t.includes(`const BUILD = "${BUILD}"`)) location.reload(); })
     .catch(()=>{});
 }
 setInterval(checkUpdate, 30*60*1000);
