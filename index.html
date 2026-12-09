@@ -39,7 +39,23 @@
   .nx b { color:#e6edf3; font-weight:600; }
   #prog { font-size:2.2vh; color:#484f58; margin-top:1.2vh; }
 
-  /* ---- ORTA: GÜNLÜK PLAN ---- */
+  /* ---- ORTA: ANTRENMAN ---- */
+  #wToday { background:#161b22; border-radius:1.2vh; border-left:0.5vw solid #f85149; padding:1.6vh 1.4vw; }
+  #wToday .k { font-size:2vh; font-weight:800; color:#f85149; letter-spacing:0.1em; }
+  #wToday .h { font-size:3.6vh; font-weight:800; margin:0.4vh 0 1.4vh; line-height:1.15; }
+  .wx { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:0 1vw;
+    padding:1.1vh 0; border-top:1px solid #21262d; }
+  .wx .n { font-size:2.7vh; font-weight:700; }
+  .wx .s { font-size:2.7vh; font-weight:800; color:#e6edf3; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .wx .l { grid-column:1 / -1; font-size:1.9vh; color:#8b949e; margin-top:0.2vh; }
+  .wx.opt .n, .wx.opt .s { color:#8b949e; }
+  #wRule { font-size:1.9vh; color:#8b949e; margin-top:1.2vh; }
+  #wNext { margin-top:1.4vh; display:flex; flex-direction:column; gap:0.8vh; }
+  .wn { background:#161b22; border-radius:1vh; padding:1.1vh 1.2vw; }
+  .wn .h { font-size:2vh; font-weight:800; color:#8b949e; }
+  .wn .h b { color:#e6edf3; }
+  .wn .e { font-size:1.9vh; color:#8b949e; margin-top:0.4vh; line-height:1.4; }
+
   #right { flex:1; border-right:1px solid #21262d; height:100%; padding:1.6vh 1.4vw; overflow:hidden;
     display:flex; flex-direction:column; }
   #rTitle { font-size:2vh; font-weight:800; letter-spacing:0.14em; color:#484f58; padding:0 0 1vh 0.6vw; }
@@ -119,8 +135,9 @@
     </div>
   </div>
   <div id="right">
-    <div id="rTitle">GÜNLÜK PLAN</div>
-    <div id="list"></div>
+    <div id="rTitle">ANTRENMAN · 06:00–06:30</div>
+    <div id="wToday"></div>
+    <div id="wNext"></div>
   </div>
   <div id="todo">
     <div id="tTitle"><span>TODOIST · BUGÜN</span><b id="tCount"></b></div>
@@ -139,7 +156,7 @@
 </div>
 
 <script>
-const BUILD = "20261208-2015";
+const BUILD = "20261209-0740";
 // ===== PLAN =====
 const SCHEDULE = [
   { s:"05:30", n:"Uyanış · Temizlik 30 dk", c:"", d:"Su iç · tartı (aç karnına) · sonra 30 dk ev temizliği (bu haftanın bölümü — Todoist'te)" },
@@ -162,16 +179,21 @@ const SCHEDULE = [
   { s:"21:00", n:"UYKU", c:"sleep", d:"Karartma perdesi · 9 sa" },
 ];
 const WATER_TIMES = ["05:30","07:00","08:30","09:30","11:00","12:30","15:00","17:00"];  // 8 × 0,5 L
-const PROGRAM_ROT = [   // Her gün 06:00-06:30 · A → B → C sırayla döner (9 Aralık 2026 = B) · düz setler, set arası 90 sn · sete 1-2 tekrar kala bırak
-  { n:"A · Zercher squat + Bench + Barfiks", d:"Isınma 3 dk · Zercher squat 3×6-8 · Dambıl bench press 3×6-8 · Barfiks 3×max · vakit kalırsa EZ curl 2×12 · set arası 90 sn" },
-  { n:"B · Deadlift + Omuz pres + Row", d:"Isınma 3 dk · Deadlift 3×5 · Oturarak dambıl omuz presi 3×6-8 · Barbell row 3×8 · vakit kalırsa Dips 2×max · set arası 90 sn" },
-  { n:"C · Bulgarian + Incline + RDL", d:"Isınma 3 dk · Bulgarian split squat 3×10 · Incline dambıl press 3×10 · Barbell RDL 3×8 · vakit kalırsa Halka row 2×12 · set arası 90 sn" },
+// Her gün 06:00-06:30 · A → B → C sırayla döner (9 Aralık 2026 = B) · düz setler, set arası 90 sn · sete 1-2 tekrar kala bırak
+const PROGRAM_ROT = [
+  { k:"A", n:"Zercher squat + Bench + Barfiks", ex:[["Zercher squat","3 × 6-8"],["Dambıl bench press","3 × 6-8"],["Barfiks","3 × max"],["EZ curl","2 × 12",1]] },
+  { k:"B", n:"Deadlift + Omuz pres + Row",      ex:[["Deadlift","3 × 5"],["Oturarak dambıl omuz presi","3 × 6-8"],["Barbell row","3 × 8"],["Dips","2 × max",1]] },
+  { k:"C", n:"Bulgarian + Incline + RDL",        ex:[["Bulgarian split squat","3 × 10"],["Incline dambıl press","3 × 10"],["Barbell RDL","3 × 8"],["Halka row","2 × 12",1]] },
 ];
-function progToday(){
+function progFor(off){
   const d = new Date(Date.now() - DAY_START*60000);          // gün DAY_START'ta değişir
-  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) + off;
   const anchor = Math.floor(Date.UTC(2026, 11, 9) / 86400000); // B günü
   return PROGRAM_ROT[(((day - anchor + 1) % 3) + 3) % 3];
+}
+function progToday(){
+  const p = progFor(0);
+  return { n: p.k + " · " + p.n, d: "Isınma 3 dk · " + p.ex.map(e => e[0] + " " + e[1].replace(/ /g,"") + (e[2] ? " (vakit kalırsa)" : "")).join(" · ") + " · set arası 90 sn" };
 }
 const PROGRAM = new Proxy({}, { get: () => progToday() });
 // [saat, tür (T=takviye, Y=yemek), başlık, içerik(null=öğün içeriği)]
@@ -240,7 +262,28 @@ function fmtWait(m){
   return h ? `Kalan: ${h} sa ${mm} dk` : `Kalan: ${mm} dk`;
 }
 
-let listBuilt = false;
+// ===== Orta sütun: antrenman (bugün + sonraki 2 gün) · son ağırlıklar son.json'dan =====
+let SON = {}, wKey = "";
+function loadSon(){
+  fetch("son.json?" + Date.now(), {cache:"no-store"}).then(r => r.ok ? r.json() : {}).then(j => { SON = j || {}; wKey = ""; }).catch(()=>{});
+}
+function renderWorkout(now){
+  const key = progFor(0).k + "|" + now.getDate() + "|" + Object.keys(SON).length + (SON._t || "");
+  if (key === wKey) return;
+  wKey = key;
+  const p = progFor(0), last = SON.son || {};
+  $("wToday").innerHTML =
+    `<div class="k">BUGÜN · ${p.k} GÜNÜ</div><div class="h">${escT(p.n)}</div>` +
+    p.ex.map(e => `<div class="wx ${e[2]?"opt":""}"><span class="n">${escT(e[0])}${e[2]?" · vakit kalırsa":""}</span>` +
+      `<span class="s">${escT(e[1])}</span>` +
+      `<span class="l">${last[e[0]] ? "Son: " + escT(last[e[0]]) : "Son: —"}</span></div>`).join("") +
+    `<div id="wRule">Isınma 3 dk · set arası 90 sn · sete 1-2 tekrar kala bırak</div>`;
+  const names = ["Yarın", DAYS[(now.getDay()+2)%7]];
+  $("wNext").innerHTML = [1,2].map((o,i) => { const q = progFor(o);
+    return `<div class="wn"><div class="h">${names[i]} · <b>${q.k}</b> · ${escT(q.n)}</div>` +
+      `<div class="e">${q.ex.map(e => escT(e[0]) + " " + escT(e[1])).join(" · ")}</div></div>`; }).join("");
+}
+
 function buildList(){
   const el = document.getElementById("list");
   el.innerHTML = SCHEDULE.map((b,i)=>
@@ -263,11 +306,11 @@ function render(){
   if (st.sleeping){
     document.getElementById("nClock").textContent = `${hh}:${mm}`;
     const h=Math.floor(st.wait/60), m2=st.wait%60;
-    document.getElementById("nInfo").textContent = `Uyanış 06:00 · ${h} sa ${m2} dk`;
+    document.getElementById("nInfo").textContent = `Uyanış 05:30 · ${h} sa ${m2} dk`;
     return;
   }
 
-  if (!listBuilt) buildList();
+  renderWorkout(now);
   document.getElementById("clock").textContent = `${hh}:${mm}`;
   document.getElementById("date").textContent =
     `${now.getDate()} ${MONTHS[now.getMonth()]} ${DAYS[wd]}`;
@@ -281,12 +324,7 @@ function render(){
     `→ <b>${SCHEDULE[st.nxt2].s}</b> · ${blkName(st.nxt2, wd)}`;
   document.getElementById("prog").textContent = `Bugün: ${st.idx}/${SCHEDULE.length} tamamlandı`;
 
-  SCHEDULE.forEach((b,i)=>{
-    const el = document.getElementById("b"+i);
-    el.querySelector(".n").textContent = blkName(i, wd);
-    el.classList.toggle("now", i===st.idx);
-    el.classList.toggle("past", i<st.idx);
-  });
+
 }
 
 // ===== Öğün içerikleri (mutfak talimatına göre · gün rotasyonlu) =====
@@ -426,7 +464,8 @@ updateWx();
 updateMoon();
 setInterval(render, 1000);
 setInterval(updateWx, 30*60*1000);
-renderTodo(); tdLoad();
+renderTodo(); tdLoad(); loadSon();
+setInterval(loadSon, 10*60*1000);
 setInterval(() => { tdDone.clear(); tdLoad(); }, 2*60*1000);
 setInterval(updateMoon, 60*60*1000);
 
