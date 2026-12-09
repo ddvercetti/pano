@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-E-Paper Beslenme Panosu v3 — sadece takviye · öğün · su
+E-Paper Panosu v4 — takviye · öğün · su + Todoist bugün
 Pi Zero 2 W + Waveshare 2.13" (V3 sürücü)
 
-Ekran: üst şerit (tarih·pil·saat) · ŞİMDİ/SIRADAKİ + öğün ya da takviye BÜYÜK
-       · içerik satırı · sonraki madde · 8 bardak su · günün ilerlemesi
+Ekran her 10 dakikada bir döner: beslenme → Todoist sayfa 1 → sayfa 2 → …
+Bir takviye/öğün "ŞİMDİ" penceresindeyken (ve uykuda) hep beslenme ekranı kalır.
+Todoist token'ı: ~/.todoist_token (PC'den pano_todoist_token.bat ile yüklenir)
 """
 
+import json
 import os
 import sys
 import time
+import urllib.parse
+import urllib.request
 from datetime import datetime
 
 from PIL import Image, ImageDraw, ImageFont
@@ -23,7 +27,54 @@ if os.path.exists(LIB):
 EPD_VERSION = "V3"   # senin kartında test: V3
 INA219_ADDR = 0x43   # Waveshare UPS HAT (C) I2C adresi
 ROTATE_180 = True    # ekran ters takılıysa True
+ROTATE_MIN = 10      # ekranlar arası dönüş (dk)
+TODO_PER_PAGE = 4    # bir Todoist sayfasındaki görev sayısı
+TODO_REFRESH = 300   # Todoist'ten çekme aralığı (sn)
+TOKEN_FILE = os.path.expanduser("~/.todoist_token")
 # ========================================
+
+# ---- Todoist: bugün + gecikmiş görevler ----
+_todo = {"t": 0, "tasks": [], "ok": False}
+
+def fetch_todo():
+    """Görevleri en çok TODO_REFRESH saniyede bir çeker; hata olursa son listeyi korur."""
+    if time.time() - _todo["t"] < TODO_REFRESH:
+        return _todo["tasks"]
+    _todo["t"] = time.time()
+    try:
+        tok = open(TOKEN_FILE, encoding="utf-8").read().strip()
+    except Exception:
+        _todo["ok"] = False
+        return _todo["tasks"]
+    try:
+        tasks, cursor = [], None
+        for _ in range(5):
+            q = {"query": "today | overdue", "limit": 200}
+            if cursor:
+                q["cursor"] = cursor
+            req = urllib.request.Request(
+                "https://api.todoist.com/api/v1/tasks/filter?" + urllib.parse.urlencode(q),
+                headers={"Authorization": "Bearer " + tok})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                j = json.load(r)
+            tasks += j.get("results", [])
+            cursor = j.get("next_cursor")
+            if not cursor:
+                break
+        today = datetime.now().strftime("%Y-%m-%d")
+        out = []
+        for t in tasks:
+            if t.get("parent_id"):
+                continue                       # alt görevleri gösterme
+            due = (t.get("due") or {}).get("date") or ""
+            hm = due[11:16] if len(due) > 10 else ""
+            out.append({"c": t.get("content", ""), "hm": hm, "od": due[:10] < today if due else False,
+                        "p": t.get("priority", 1)})
+        out.sort(key=lambda x: (not x["od"], x["hm"] or "99:99", -x["p"]))
+        _todo["tasks"], _todo["ok"] = out, True
+    except Exception:
+        pass
+    return _todo["tasks"]
 
 # ---- Waveshare UPS HAT (C): INA219 pil okuma ----
 try:
@@ -123,6 +174,8 @@ F_TITLE = ImageFont.truetype(f"{FD}/DejaVuSans-Bold.ttf", 21)
 F_MINI = ImageFont.truetype(f"{FD}/DejaVuSans.ttf", 11)
 F_TINY = ImageFont.truetype(f"{FD}/DejaVuSans.ttf", 9)
 F_FOOT = ImageFont.truetype(f"{FD}/DejaVuSans-Bold.ttf", 11)
+F_TODO = ImageFont.truetype(f"{FD}/DejaVuSans.ttf", 13)
+F_TODO_B = ImageFont.truetype(f"{FD}/DejaVuSans-Bold.ttf", 13)
 
 
 def to_min(hhmm):
@@ -254,6 +307,57 @@ def render(now, st, W, H):
     return img
 
 
+def draw_header(d, now, W):
+    d.rectangle((0, 0, W, 19), fill=0)
+    hdr = f"{now.day} {MONTHS[now.month-1]} {DAYS[now.weekday()]}"
+    d.text((4, 2), hdr, font=F_HDR, fill=255)
+    clock = now.strftime("%H:%M")
+    cw = d.textlength(clock, font=F_HDR)
+    d.text((W - cw - 4, 2), clock, font=F_HDR, fill=255)
+
+
+def render_todo(now, tasks, page, pages, W, H):
+    img = Image.new("1", (W, H), 255)
+    d = ImageDraw.Draw(img)
+    draw_header(d, now, W)
+    badge = "TODOIST"
+    bw = d.textlength(badge, font=F_BADGE)
+    d.rounded_rectangle((4, 24, 4 + bw + 10, 40), radius=4, fill=0)
+    d.text((9, 26), badge, font=F_BADGE, fill=255)
+    od = sum(1 for t in tasks if t["od"])
+    sub = f"Bugün {len(tasks)} görev" + (f" · {od} gecikmiş" if od else "")
+    d.text((4 + bw + 16, 25), sub, font=F_MINI, fill=0)
+    y = 44
+    for t in tasks[page * TODO_PER_PAGE:(page + 1) * TODO_PER_PAGE]:
+        d.rectangle((4, y + 2, 13, y + 11), outline=0, width=1)
+        x = 18
+        lead = "!" if t["od"] else (t["hm"] if t["hm"] else "")
+        if lead:
+            d.text((x, y), lead, font=F_TODO_B, fill=0)
+            x += d.textlength(lead, font=F_TODO_B) + 5
+        txt, maxw = t["c"], W - x - 4
+        while d.textlength(txt, font=F_TODO) > maxw and len(txt) > 4:
+            txt = txt[:-2].rstrip() + "…"
+        d.text((x, y), txt, font=F_TODO, fill=0)
+        y += 16
+    d.line((0, H - 12, W, H - 12), fill=0, width=1)
+    foot = f"{page + 1}/{pages}  ·  {ROTATE_MIN} dk'da bir döner"
+    d.text((4, H - 12), foot, font=F_TINY, fill=0)
+    return img
+
+
+def pick_view(now, st):
+    """Hangi ekran: ("beslenme",) ya da ("todo", sayfa, sayfa_sayısı, görevler)."""
+    tasks = fetch_todo()
+    if st["sleeping"] or st["active"] is not None or not tasks:
+        return ("beslenme",), tasks
+    pages = (len(tasks) + TODO_PER_PAGE - 1) // TODO_PER_PAGE
+    slot = ((now.hour * 60 + now.minute) // ROTATE_MIN) % (pages + 1)
+    if slot == 0:
+        return ("beslenme",), tasks
+    return ("todo", slot - 1, pages), tasks
+
+
 def main():
     epd = epd_mod.EPD()
     W, H = epd.height, epd.width   # yatay: 250×122
@@ -264,12 +368,21 @@ def main():
     while True:
         now = datetime.now()
         st = state(now)
+        view, tasks = pick_view(now, st)
         # Uykuda 30 dk'da bir; diğer zamanlarda her dakika
         minute_key = now.minute if not st["sleeping"] else (now.minute // 30)
-        key = ((st["focus"], st["active"] is not None, st["cups"]), now.hour, minute_key)
+        if view[0] == "todo":
+            shown = tasks[view[1] * TODO_PER_PAGE:(view[1] + 1) * TODO_PER_PAGE]
+            block = ("todo", view[1], tuple((t["c"], t["hm"], t["od"]) for t in shown))
+        else:
+            block = ("beslenme", st["focus"], st["active"] is not None, st["cups"])
+        key = (block, now.hour, minute_key)
 
         if key != last_key:
-            img = render(now, st, W, H)
+            if view[0] == "todo":
+                img = render_todo(now, tasks, view[1], view[2], W, H)
+            else:
+                img = render(now, st, W, H)
             if ROTATE_180:
                 img = img.rotate(180)
             buf = epd.getbuffer(img)
