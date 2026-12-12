@@ -156,7 +156,7 @@
 </div>
 
 <script>
-const BUILD = "20261210-0715";
+const BUILD = "20261212-0525";
 // ===== PLAN =====
 const SCHEDULE = [
   { s:"05:30", n:"Uyanış · Temizlik 30 dk", c:"", d:"Su iç · tartı (aç karnına) · sonra 30 dk ev temizliği (bu haftanın bölümü — Todoist'te)" },
@@ -186,7 +186,7 @@ const PROGRAM_ROT = [
   { k:"C", n:"Bulgarian + Incline + RDL",        ex:[["Bulgarian split squat","3 × 10"],["Incline dambıl press","3 × 10"],["Barbell RDL","3 × 8"],["Halka row","2 × 12",1]] },
 ];
 // Antrenman yapılmayan (dinlenme) günler: döngü o gün durur, sıra bir gün kayar
-const SKIP_DAYS = ["2026-12-10"];
+const SKIP_DAYS = ["2026-12-10", "2026-12-11"];
 const RESTP = { k:"—", n:"Dinlenme günü", rest:true, ex:[] };
 function dayNum(y, m, d){ return Math.floor(Date.UTC(y, m, d) / 86400000); }
 const REST_N = SKIP_DAYS.map(s => { const [y,m,d] = s.split("-").map(Number); return dayNum(y, m-1, d); });
