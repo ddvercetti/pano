@@ -133,24 +133,24 @@ else:
     from waveshare_epd import epd2in13_V2 as epd_mod
 
 # ===== BESLENME PLANI (diyetisyen) =====
-DAY_START = 5 * 60 + 15        # gün 05:15'te başlar (uyanış 05:30)
-WAKE, SLEEP = "05:30", "21:00"
+DAY_START = 4 * 60 + 15        # gün 04:15'te başlar (uyanış 04:30)
+WAKE, SLEEP = "04:30", "20:00"
 OFF_DAYS = (5, 6)              # Cmt, Paz → karbonhidrat yarı
-WATER_TIMES = ["05:30", "07:00", "08:30", "09:30", "11:00", "12:30", "15:00", "17:00"]  # 8 × 0,5 L = 4 L
+WATER_TIMES = ["04:30", "06:00", "07:30", "09:30", "11:00", "12:30", "14:30", "16:30"]  # 8 × 0,5 L = 4 L
 
 # (saat, tür, başlık, içerik)  — içerik None ise gün tipine göre hesaplanır
 ITEMS = [
-    ("05:30", "T", "Psyllium",           "Aç karnına, bol suyla"),
-    ("05:45", "T", "L-Karnitin",         "Antrenmandan önce"),
-    ("06:00", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
-    ("06:30", "T", "Berberine + krom",   "Berberine 500 mg · Öğün 1'den 30 dk önce"),
-    ("07:00", "Y", "Öğün 1",             None),
-    ("07:20", "T", "Öğün 1 sonrası",     "D3K2 · Kreatin 5 g · Prebiyotik"),
+    ("04:30", "T", "Psyllium",           "Aç karnına, bol suyla"),
+    ("05:25", "T", "L-Karnitin",         "Antrenmandan önce"),
+    ("05:40", "T", "EAA + elektrolit",   "EAA 10 g · antrenman boyunca"),
+    ("06:10", "T", "Berberine + krom",   "Berberine 500 mg · Öğün 1'den 30 dk önce"),
+    ("06:40", "Y", "Öğün 1",             None),
+    ("06:55", "T", "Öğün 1 sonrası",     "D3K2 · Kreatin 5 g · Prebiyotik"),
     ("09:30", "Y", "Öğün 2",             None),
     ("09:50", "T", "Omega-3",            "1000 mg · Öğün 2 sonrası"),
-    ("12:00", "Y", "Öğün 3",             None),
-    ("17:30", "Y", "Öğün 4",             None),
-    ("20:45", "T", "Magnezyum + çinko",  "Yatmadan önce"),
+    ("11:30", "Y", "Öğün 3",             None),
+    ("15:30", "Y", "Öğün 4",             None),
+    ("19:45", "T", "Magnezyum + çinko",  "Yatmadan önce"),
 ]
 PRE, POST_T, POST_Y = 10, 20, 30     # "ŞİMDİ" penceresi (dk): takviye −10/+20, öğün −10/+30
 
@@ -184,7 +184,7 @@ def to_min(hhmm):
 
 
 def norm(m):
-    """Dakikayı gün-başlangıcı (05:45) eksenine çevir."""
+    """Dakikayı gün-başlangıcı (DAY_START) eksenine çevir."""
     return (m - DAY_START) % (24 * 60)
 
 
@@ -259,12 +259,9 @@ def render(now, st, W, H):
         it = items[st["focus"]]
         tag = "TAKVİYE" if it["kind"] == "T" else "ÖĞÜN"
         if st["active"] is not None:
-            badge, sub = "ŞİMDİ", f"{it['t']} · {tag}"
+            badge, sub = "ŞİMDİ", tag
         else:
-            wait = it["m"] - st["cur"]
-            h, m = divmod(wait, 60)
-            badge = "SIRADAKİ"
-            sub = f"{it['t']} · {h} sa {m} dk sonra" if h else f"{it['t']} · {m} dk sonra"
+            badge, sub = "SIRADAKİ", tag      # saatler ekranda gösterilmez
         title, body = it["title"], it["body"]
     bw = d.textlength(badge, font=F_BADGE)
     d.rounded_rectangle((4, 24, 4 + bw + 10, 40), radius=4, fill=0)
@@ -277,7 +274,7 @@ def render(now, st, W, H):
     # ---- Sonraki madde ----
     if st["nxt"] is not None:
         n = items[st["nxt"]]
-        fit(f"→ {n['t']}  {n['title']}", 4, 81, F_MINI, F_TINY, W - 8)
+        fit(f"→ {n['title']}", 4, 81, F_MINI, F_TINY, W - 8)
 
     # ---- Su: 8 bardak × 0,5 L ----
     y = 95
