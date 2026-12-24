@@ -156,7 +156,7 @@
 </div>
 
 <script>
-const BUILD = "20261222-1055";
+const BUILD = "20261224-1316";
 // ===== PLAN =====
 const MORNING = [
   { s:"04:30", n:"Kalkış · Su", c:"", d:"Su iç · tartı (aç karnına)" },
@@ -186,6 +186,9 @@ const WORKDAY = [...MORNING,
   { s:"15:30", n:"Öğün 4 · Son Yemek", c:"meal" },
   { s:"15:50", n:"İş", c:"work" },
   ...EVENING];
+// Cuma: CNC günü · Cumartesi: Saray'da temizlik günü
+const workAs = label => WORKDAY.map(b => b.c === "work" && b.n !== "Gün Sonu" ? { ...b, n: b.n.replace(/İş$/, label) } : b);
+const FRIDAY = workAs("CNC Günü"), SATURDAY = workAs("Saray Temizliği");
 // Pazartesi: ofis ve ev işleri
 const MONDAY = [...MORNING,
   { s:"07:00", n:"Ofis", c:"work" },
@@ -258,7 +261,7 @@ const norm = m => (m - DAY_START + 1440) % 1440;
 let starts = SCHEDULE.map(b => norm(toMin(b.s)));
 function pickSchedule(now){
   const wd = new Date(now.getTime() - DAY_START*60000).getDay();   // gün DAY_START'ta değişir
-  SCHEDULE = wd === 0 ? SUNDAY : wd === 1 ? MONDAY : WORKDAY;
+  SCHEDULE = wd === 0 ? SUNDAY : wd === 1 ? MONDAY : wd === 5 ? FRIDAY : wd === 6 ? SATURDAY : WORKDAY;
   starts = SCHEDULE.map(b => norm(toMin(b.s)));
 }
 
