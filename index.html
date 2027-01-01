@@ -158,7 +158,7 @@
 </div>
 
 <script>
-const BUILD = "20270101-1732";
+const BUILD = "20270101-1735";
 // ===== PLAN =====
 const MORNING = [
   { s:"04:30", n:"Kalkış · Su", c:"", d:"Su iç · tartı (aç karnına)" },
@@ -188,6 +188,8 @@ const WORKDAY = [...MORNING,
   { s:"12:00", n:"İş", c:"work" },
   { s:"15:30", n:"Öğün 4 · Son Yemek", c:"meal" },
   { s:"15:50", n:"İş", c:"work" },
+  { s:"16:00", n:"Nefes", c:"", d:"Uygulamadan bir seans" },
+  { s:"16:10", n:"İş", c:"work" },
   ...EVENING];
 // Cuma: CNC günü · Cumartesi: Saray'da temizlik günü
 const workAs = label => WORKDAY.map(b => b.c === "work" && b.n !== "Gün Sonu" ? { ...b, n: b.n.replace(/İş$/, label) } : b);
@@ -203,6 +205,8 @@ const MONDAY = [...MORNING,
   { s:"12:00", n:"Ofis", c:"work" },
   { s:"15:30", n:"Öğün 4 · Son Yemek", c:"meal" },
   { s:"15:50", n:"Ofis", c:"work" },
+  { s:"16:00", n:"Nefes", c:"", d:"Uygulamadan bir seans" },
+  { s:"16:10", n:"Ofis", c:"work" },
   ...EVENING];
 // Pazar: serbest gün
 const SUNDAY = [
