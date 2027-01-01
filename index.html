@@ -34,6 +34,7 @@
   #barWrap { margin-top:1.6vh; height:2.4vh; background:#21262d; border-radius:1.2vh; overflow:hidden; }
   #bar { height:100%; width:0%; background:linear-gradient(90deg,#238636,#2ea043); border-radius:1.2vh;
     transition:width 1s linear; }
+  #water { font-size:2.3vh; color:#8fd6ff; margin-top:1.4vh; }
   #nexts { margin-top:auto; padding-top:2vh; }
   .nx { font-size:2.5vh; color:#8b949e; padding:0.7vh 0; }
   .nx b { color:#e6edf3; font-weight:600; }
@@ -128,6 +129,7 @@
       <div id="moonBig">—</div>
       <div id="moonTxt">—</div>
     </div>
+    <div id="water"></div>
     <div id="nexts">
       <div class="nx" id="nx1">—</div>
       <div class="nx" id="nx2">—</div>
@@ -156,7 +158,7 @@
 </div>
 
 <script>
-const BUILD = "20261224-1316";
+const BUILD = "20270101-1732";
 // ===== PLAN =====
 const MORNING = [
   { s:"04:30", n:"Kalkış · Su", c:"", d:"Su iç · tartı (aç karnına)" },
@@ -178,7 +180,8 @@ const EVENING = [
 ];
 // Salı-Cumartesi: iş
 const WORKDAY = [...MORNING,
-  { s:"07:00", n:"İşe Gidiş · İş", c:"work" },
+  { s:"07:00", n:"Galeriye Gidiş", c:"" },
+  { s:"07:30", n:"Galeriye Varış · İş", c:"work" },
   { s:"09:30", n:"Öğün 2 · Nefes Molası", c:"meal" },
   { s:"09:50", n:"İş", c:"work" },
   { s:"11:30", n:"Öğün 3 · Öğle", c:"meal" },
@@ -191,7 +194,8 @@ const workAs = label => WORKDAY.map(b => b.c === "work" && b.n !== "Gün Sonu" ?
 const FRIDAY = workAs("CNC Günü"), SATURDAY = workAs("Saray Temizliği");
 // Pazartesi: ofis ve ev işleri
 const MONDAY = [...MORNING,
-  { s:"07:00", n:"Ofis", c:"work" },
+  { s:"07:00", n:"Galeriye Gidiş", c:"" },
+  { s:"07:30", n:"Galeriye Varış · Ofis", c:"work" },
   { s:"09:30", n:"Öğün 2 · Nefes Molası", c:"meal" },
   { s:"10:00", n:"Ev İşleri", c:"", d:"Haftalık ev temizliği" },
   { s:"11:00", n:"Ofis", c:"work" },
@@ -210,7 +214,8 @@ const SUNDAY = [
   { s:"20:00", n:"UYKU", c:"sleep" },
 ];
 let SCHEDULE = WORKDAY;
-const WATER_TIMES = ["04:30","06:00","07:30","09:30","11:00","12:30","14:30","16:30"];  // 8 × 0,5 L
+// Nefes uygulamasındaki su programı: 04:30-17:00, 90 dakikada bir, toplam 4 L
+const WATER = { start:270, end:1020, every:90, ml:450, goal:"4 L" };
 // Her gün 05:40-06:10 · Pzt/Per A · Sal/Cum B · Çar/Cmt C · Paz dinlenme · düz setler, set arası 90 sn · sete 1-2 tekrar kala bırak
 const PROGRAM_ROT = [
   { k:"A", n:"Zercher squat + Bench + Barfiks", ex:[["Zercher squat","3 × 6-8"],["Dambıl bench press","3 × 6-8"],["Barfiks","3 × max"],["EZ curl","2 × 12",1]] },
@@ -307,6 +312,13 @@ function nextLine(i, wd){
   return b.c === "meal" ? `→ ${blkName(i, wd)}` : `→ <b>${b.s}</b> · ${blkName(i, wd)}`;
 }
 
+function waterLine(now){
+  const m = now.getHours()*60 + now.getMinutes();
+  for (let t = WATER.start; t <= WATER.end; t += WATER.every)
+    if (t >= m) return `💧 Sıradaki su ${pad2(Math.floor(t/60))}:${pad2(t%60)} · ${WATER.ml} ml · hedef ${WATER.goal}`;
+  return `💧 Su programı bitti · hedef ${WATER.goal}`;
+}
+
 function fmtWait(m){
   const h=Math.floor(m/60), mm=m%60;
   return h ? `Kalan: ${h} sa ${mm} dk` : `Kalan: ${mm} dk`;
@@ -373,6 +385,7 @@ function render(){
   document.getElementById("nowName").textContent = blkName(st.idx, wd);
   document.getElementById("remain").textContent = fmtWait(st.wait);
   document.getElementById("nowDesc").textContent = blkDesc(st.idx, wd);
+  document.getElementById("water").textContent = waterLine(now);
   document.getElementById("bar").style.width = st.pct.toFixed(1)+"%";
   document.getElementById("nx1").innerHTML =
     nextLine(st.nxt1, wd);
